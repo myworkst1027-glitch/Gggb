@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<title>Our Everlasting Diary</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════ THEMES ══════════════════════════════ */
+:root {
+  --rose:#e8a0a8; --deep:#c4687a; --gold:#d4af7a;
+  --muted:#8a7580; --night:#0d0a14;
+  --glass:rgba(255,200,210,.09); --gb:rgba(232,160,168,.18);
+  --accent1:var(--rose); --accent2:var(--gold);
+  --bg-grad: radial-gradient(ellipse at 20% 50%,#1a0d2e 0%,#0d0a14 60%);
+}
+/* Theme: Rose Pink (default) */
+body.theme-rose { --rose:#e8a0a8; --deep:#c4687a; --gold:#d4af7a; --night:#0d0a14; }
+/* Theme: Ocean Blue */
+body.theme-ocean { --rose:#7ec8e3; --deep:#0077b6; --gold:#90e0ef; --night:#03071e; }
+/* Theme: Emerald Green */
+body.theme-emerald { --rose:#95d5b2; --deep:#40916c; --gold:#b7e4c7; --night:#081c15; }
+/* Theme: Sunset Orange */
+body.theme-sunset { --rose:#ffb347; --deep:#e05d1a; --gold:#ffd166; --night:#1a0a00; }
+/* Theme: Lavender Purple */
+body.theme-lavender { --rose:#c9b1ff; --deep:#7b2d8b; --gold:#e0aaff; --night:#10002b; }
+/* Theme: Golden */
+body.theme-golden { --rose:#f4d03f; --deep:#e67e22; --gold:#f9e79f; --night:#1a1200; }
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;min-height:100vh;}
+body{font-family:'Jost',sans-serif;background:var(--night);color:#fff;overflow-x:hidden;transition:background .6s;}
+
+/* ══ STARS ══ */
+#stars-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;}
+
+/* ══ FLOATING HEARTS ══ */
+.hf{position:fixed;pointer-events:none;z-index:1;opacity:0;line-height:1;
+  animation:hr linear infinite;user-select:none;}
+@keyframes hr{
+  0%{transform:translateY(0) translateX(0) scale(.5) rotate(-10deg);opacity:0;}
+  10%{opacity:.85;}
+  50%{transform:translateY(-45vh) translateX(var(--d)) scale(1) rotate(10deg);opacity:.6;}
+  100%{transform:translateY(-100vh) translateX(calc(var(--d)*1.5)) scale(.7) rotate(-5deg);opacity:0;}
+}
+
+/* ══ MUSIC BAR ══ */
+#music-bar{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:8000;display:none;align-items:center;gap:8px;
+  background:rgba(13,10,20,.82);backdrop-filter:blur(12px);
+  border:1px solid rgba(232,160,168,.15);border-radius:50px;
+  padding:7px 16px;font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.5);
+  cursor:pointer;transition:all .3s; max-width:90vw;
+}
+#music-bar:hover{border-color:rgba(232,160,168,.45);color:#fff;}
+#music-bar .note{font-size:16px;animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.6;transform:scale(.9);}}
+#music-bar .note.paused{animation:none;opacity:.4;}
+#music-prev,#music-next{
+  background:none;border:none;color:rgba(255,255,255,.5);
+  font-size:14px;cursor:pointer;padding:2px 6px;transition:color .2s;
+}
+#music-prev:hover,#music-next:hover{color:#fff;}
+#music-label{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* ══ LOCK SCREEN ══ */
+#lock{position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#1a0d2e 0%,#0d0a14 70%);
+  transition:opacity 1.2s ease,transform 1.2s ease;}
+#lock.out{opacity:0;transform:scale(1.08);pointer-events:none;}
+.lock-inner{position:relative;text-align:center;max-width:420px;width:90%;}
+.lock-glow{position:absolute;inset:-2px;border-radius:24px;
+  background:conic-gradient(from 0deg,transparent,var(--rose) 20%,transparent 40%,var(--gold) 60%,transparent 80%,var(--rose));
+  animation:spin 6s linear infinite;z-index:-1;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.lock-card{background:linear-gradient(145deg,rgba(30,15,45,.97),rgba(15,10,30,.99));
+  border-radius:22px;padding:48px 38px;border:1px solid rgba(232,160,168,.15);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.lheart{font-size:52px;display:block;margin-bottom:16px;
+  animation:hb 2s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px rgba(232,160,168,.6));}
+@keyframes hb{0%,100%{transform:scale(1);}30%{transform:scale(1.15);}60%{transform:scale(1.05);}}
+.ltitle{font-family:'Great Vibes',cursive;font-size:44px;color:var(--rose);
+  line-height:1.2;margin-bottom:6px;text-shadow:0 0 30px rgba(232,160,168,.4);}
+.lsub{font-weight:300;font-size:12px;color:var(--muted);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:30px;}
+.pw-inp{width:100%;padding:14px 20px;margin-bottom:14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(232,160,168,.25);
+  border-radius:50px;color:#fff;font-family:'Jost',sans-serif;
+  font-size:16px;text-align:center;letter-spacing:4px;outline:none;
+  transition:border-color .3s,box-shadow .3s;}
+.pw-inp:focus{border-color:var(--rose);box-shadow:0 0 20px rgba(232,160,168,.12);}
+.pw-inp::placeholder{letter-spacing:1px;font-size:13px;opacity:.35;}
+.unlock-btn{width:100%;padding:14px;
+  background:linear-gradient(135deg,#c4687a,#e8a0a8,#d4af7a);
+  background-size:200% 200%;border:none;border-radius:50px;color:#fff;
+  font-family:'Jost',sans-serif;font-size:14px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  animation:gs 4s ease infinite;box-shadow:0 8px 25px rgba(196,104,122,.35);transition:all .3s;}
+@keyframes gs{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.unlock-btn:hover{transform:translateY(-2px);}
+.lerr{margin-top:12px;color:#ff6b7a;font-size:13px;opacity:0;transition:opacity .3s;height:18px;}
+.lerr.show{opacity:1;}
+
+/* ══ MAIN ══ */
+#main{display:none;position:relative;z-index:2;max-width:940px;margin:0 auto;padding:30px 20px 140px;}
+#main.visible{animation:cr 1.5s ease forwards;}
+@keyframes cr{0%{opacity:0;transform:translateY(28px);}100%{opacity:1;transform:translateY(0);}}
+
+/* ══ HEADER ══ */
+.site-header{text-align:center;padding:50px 20px 40px;position:relative;}
+.site-header::after{content:'';display:block;width:120px;height:1px;
+  background:linear-gradient(to right,transparent,var(--rose),var(--gold),var(--rose),transparent);
+  margin:20px auto 0;}
+.header-label{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;opacity:.8;}
+.header-title{font-family:'Great Vibes',cursive;font-size:clamp(36px,8vw,70px);color:var(--rose);
+  text-shadow:0 0 40px rgba(232,160,168,.3);line-height:1.1;}
+.header-names{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--gold);margin-top:8px;opacity:.85;}
+
+/* ══ THEME SWITCHER ══ */
+#theme-bar{
+  position:fixed;top:16px;left:16px;z-index:7000;
+  display:none;flex-direction:column;align-items:flex-start;gap:8px;
+}
+#theme-toggle-btn{
+  background:rgba(13,10,20,.82);backdrop-filter:blur(12px);
+  border:1px solid rgba(232,160,168,.2);border-radius:50px;
+  color:rgba(255,255,255,.6);font-size:14px;padding:6px 14px;
+  cursor:pointer;letter-spacing:.5px;transition:all .3s;
+  display:flex;align-items:center;gap:6px;
+}
+#theme-toggle-btn:hover{color:#fff;border-color:var(--rose);}
+#theme-options{
+  display:none;flex-direction:column;gap:6px;
+  background:rgba(13,10,20,.92);backdrop-filter:blur(16px);
+  border:1px solid rgba(232,160,168,.18);border-radius:16px;padding:10px;
+}
+#theme-options.open{display:flex;}
+.theme-btn{
+  display:flex;align-items:center;gap:8px;background:none;
+  border:1px solid rgba(255,255,255,.1);border-radius:30px;
+  color:rgba(255,255,255,.75);font-size:12px;font-family:'Jost',sans-serif;
+  padding:6px 14px 6px 8px;cursor:pointer;transition:all .2s;letter-spacing:.5px;
+  white-space:nowrap;
+}
+.theme-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);}
+.theme-btn.active{border-color:var(--rose);color:#fff;}
+.theme-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+
+/* ══ BLOCKS ══ */
+#blocks-container{position:relative;}
+.blk{position:relative;margin-bottom:28px;}
+.blk-controls{
+  position:absolute;top:10px;right:10px;
+  display:flex;gap:6px;opacity:0;transition:opacity .25s;z-index:20;
+}
+.blk:hover .blk-controls{opacity:1;}
+.blk-ctrl-btn{width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;}
+.blk-edit-btn{background:rgba(212,175,122,.18);color:var(--gold);}
+.blk-edit-btn:hover{background:rgba(212,175,122,.4);}
+.blk-del-btn{background:rgba(235,87,87,.12);color:#ff9090;}
+.blk-del-btn:hover{background:rgba(235,87,87,.3);}
+
+/* ══ TEXT BLOCK ══ */
+.blk-text{
+  border-radius:20px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,200,210,.10),rgba(180,140,200,.07),rgba(212,175,122,.08));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,200,215,.16);
+  box-shadow:0 8px 40px rgba(196,104,122,.10),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.blk-text::before{
+  content:'';position:absolute;inset:0;border-radius:20px;padding:1px;
+  background:linear-gradient(135deg,rgba(232,160,168,.5),rgba(212,175,122,.3),rgba(180,140,200,.4),rgba(232,160,168,.5));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+.blk-text-inner{padding:42px 45px;}
+.blk-date{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:.75;margin-bottom:20px;}
+.blk-body{font-family:'Cormorant Garamond',serif;
+  color:rgba(255,235,240,.92);line-height:1.95;text-shadow:0 1px 8px rgba(0,0,0,.3);}
+.blk-sig{margin-top:32px;font-family:'Great Vibes',cursive;font-size:34px;color:var(--gold);
+  text-align:right;opacity:.8;text-shadow:0 0 20px rgba(212,175,122,.4);}
+
+/* ══ POLAROID GALLERY BLOCK ══ */
+.blk-gallery-title{
+  text-align:center;font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:18px;
+}
+.polaroid-grid{
+  display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:10px 0;
+}
+.polaroid{
+  background:#fdf6ee;
+  border-radius:4px;
+  padding:10px 10px 36px 10px;
+  box-shadow:0 6px 24px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.2);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;
+  cursor:zoom-in;position:relative;
+  width:150px;flex-shrink:0;
+}
+.polaroid:hover{transform:scale(1.08) rotate(0deg) translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45);}
+.polaroid img{
+  width:100%;aspect-ratio:1;object-fit:cover;display:block;
+  border-radius:2px;
+}
+.polaroid-caption{
+  position:absolute;bottom:8px;left:0;right:0;
+  text-align:center;font-family:'Great Vibes',cursive;
+  font-size:13px;color:#6b4c3b;letter-spacing:.5px;padding:0 6px;
+}
+/* Slight random rotation for polaroids */
+.polaroid:nth-child(3n+1){transform:rotate(-1.5deg);}
+.polaroid:nth-child(3n+1):hover{transform:scale(1.08) rotate(0deg) translateY(-6px);}
+.polaroid:nth-child(3n+2){transform:rotate(1.2deg);}
+.polaroid:nth-child(3n+2):hover{transform:scale(1.08) rotate(0deg) translateY(-6px);}
+.polaroid:nth-child(3n){transform:rotate(-0.7deg);}
+.polaroid:nth-child(3n):hover{transform:scale(1.08) rotate(0deg) translateY(-6px);}
+
+/* ══ SINGLE PHOTO BLOCK ══ */
+.blk-photo img{
+  width:100%;max-height:520px;object-fit:cover;border-radius:16px;
+  display:block;border:1px solid rgba(232,160,168,.12);
+  box-shadow:0 12px 40px rgba(0,0,0,.4);transition:transform .4s;cursor:zoom-in;
+}
+.blk-photo img:hover{transform:scale(1.01);}
+.blk-photo-caption{
+  text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:15px;color:rgba(255,255,255,.4);margin-top:10px;padding:0 10px;
+}
+
+/* ══ DIVIDER ══ */
+.divider{display:flex;align-items:center;gap:15px;margin:30px 0;}
+.div-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(232,160,168,.28),transparent);}
+.div-icon{color:var(--rose);font-size:17px;opacity:.55;}
+
+/* ══ ADD BAR ══ */
+#add-bar{
+  position:fixed;top:16px;right:16px;z-index:7000;
+  display:none;flex-direction:column;align-items:flex-end;gap:8px;
+}
+.add-fab{width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;
+  font-size:16px;display:flex;align-items:center;justify-content:center;
+  box-shadow:none;transition:all .3s;}
+.add-fab-main{background:rgba(232,160,168,.12);border:1px solid rgba(232,160,168,.25);
+  color:rgba(232,160,168,.5);font-size:16px;width:32px;height:32px;}
+.add-fab-main:hover,.add-fab:hover{transform:scale(1.08);}
+.add-sub-btns{display:none;flex-direction:column;gap:6px;align-items:flex-end;margin-top:6px;}
+.add-sub-btns.open{display:flex;}
+.add-sub-btn{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(13,10,20,.92);backdrop-filter:blur(12px);
+  border:1px solid rgba(232,160,168,.2);border-radius:40px;
+  color:rgba(255,255,255,.7);font-size:12px;font-family:'Jost',sans-serif;
+  padding:6px 14px 6px 10px;cursor:pointer;letter-spacing:.5px;
+  transition:all .3s;animation:subIn .25s ease;
+}
+@keyframes subIn{from{opacity:0;transform:translateX(10px);}to{opacity:1;transform:translateX(0);}}
+.add-sub-btn:hover{background:rgba(232,160,168,.12);border-color:rgba(232,160,168,.5);}
+.add-sub-btn .ico{font-size:18px;}
+
+/* ══ MODALS ══ */
+.modal-bg{position:fixed;inset:0;z-index:15000;
+  background:rgba(10,5,20,.88);backdrop-filter:blur(22px);
+  display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.active{display:flex;}
+.modal-card{
+  background:linear-gradient(145deg,rgba(30,15,45,.98),rgba(15,10,30,.99));
+  border:1px solid rgba(232,160,168,.2);border-radius:22px;
+  padding:36px 32px;width:100%;max-width:580px;
+  box-shadow:0 30px 80px rgba(0,0,0,.7);
+  animation:mi .3s ease;max-height:90vh;overflow-y:auto;
+}
+@keyframes mi{from{opacity:0;transform:scale(.93) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-title{font-family:'Great Vibes',cursive;font-size:36px;color:var(--rose);margin-bottom:22px;}
+.mfield{margin-bottom:14px;}
+.mlbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:block;}
+.minp,.mtxa{
+  width:100%;padding:12px 16px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(232,160,168,.18);
+  border-radius:10px;color:#fff;font-family:'Jost',sans-serif;font-size:14px;
+  outline:none;transition:border-color .3s;
+}
+.minp:focus,.mtxa:focus{border-color:rgba(232,160,168,.55);}
+.minp::placeholder,.mtxa::placeholder{opacity:.28;}
+.mtxa{resize:vertical;min-height:110px;line-height:1.7;}
+.mbrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.mbtn{padding:11px 26px;border:none;border-radius:50px;cursor:pointer;
+  font-family:'Jost',sans-serif;font-size:12px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;transition:all .3s;}
+.mbtn-p{background:linear-gradient(135deg,#c4687a,#e8a0a8);color:#fff;box-shadow:0 6px 20px rgba(196,104,122,.3);}
+.mbtn-p:hover{transform:translateY(-2px);}
+.mbtn-g{background:rgba(255,255,255,.06);border:1px solid rgba(232,160,168,.2);color:var(--rose);}
+.mbtn-g:hover{background:rgba(255,255,255,.1);}
+#pw-prompt .modal-card{max-width:380px;text-align:center;}
+#pw-prompt .modal-title{font-size:28px;}
+
+/* Font size selector in text modal */
+.font-size-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+.fs-btn{padding:5px 12px;border-radius:20px;border:1px solid rgba(232,160,168,.25);
+  background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);
+  font-family:'Jost',sans-serif;font-size:12px;cursor:pointer;transition:all .2s;}
+.fs-btn.active,.fs-btn:hover{background:rgba(232,160,168,.18);border-color:var(--rose);color:#fff;}
+
+/* Music upload modal */
+#music-modal .modal-card{max-width:480px;}
+.music-file-list{max-height:200px;overflow-y:auto;margin-top:10px;}
+.music-file-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;border-radius:8px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(232,160,168,.1);
+  margin-bottom:6px;font-size:13px;color:rgba(255,255,255,.7);
+}
+.music-file-item.playing{border-color:var(--rose);color:#fff;}
+.music-rm-btn{background:none;border:none;color:#ff9090;cursor:pointer;font-size:16px;padding:0 4px;}
+
+/* gallery url list in modal */
+#gal-url-list{margin-top:10px;}
+.gal-url-row{display:flex;gap:8px;margin-bottom:8px;align-items:center;}
+.gal-url-row .minp{flex:1;}
+.gal-url-row .rm-btn{background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.25);
+  color:#ff9090;width:32px;height:32px;border-radius:8px;font-size:16px;
+  cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.gal-url-row .rm-btn:hover{background:rgba(255,80,80,.25);}
+
+/* ══ LIGHTBOX ══ */
+#lb{position:fixed;inset:0;z-index:20000;background:rgba(10,5,20,.96);
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(22px);cursor:zoom-out;}
+#lb.active{display:flex;}
+#lb img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:8px;
+  box-shadow:0 0 60px rgba(232,160,168,.18);animation:lbin .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes lbin{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+#lb-x{position:fixed;top:24px;right:28px;font-size:30px;color:var(--rose);
+  cursor:pointer;opacity:.65;transition:opacity .2s;}
+#lb-x:hover{opacity:1;}
+
+/* ══ TOAST ══ */
+#toast{position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(135deg,rgba(196,104,122,.92),rgba(212,175,122,.92));
+  color:#fff;padding:12px 26px;border-radius:50px;font-size:14px;
+  opacity:0;transition:all .4s;z-index:99999;pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:600px){
+  .blk-text-inner{padding:28px 22px;}
+  .blk-body{line-height:1.85;}
+  #add-bar{top:12px;right:12px;}
+  #theme-bar{top:12px;left:12px;}
+  .polaroid{width:120px;padding:8px 8px 30px 8px;}
+  .polaroid-caption{font-size:11px;}
+}
+</style>
+</head>
+<body class="theme-rose">
+
+<canvas id="stars-canvas"></canvas>
+<div id="lb"><span id="lb-x" onclick="closeLb()">✕</span><img id="lb-img" src="" alt=""></div>
+<div id="toast"></div>
+
+<!-- Music bar -->
+<div id="music-bar">
+  <button id="music-prev" onclick="prevTrack(event)" title="Previous">⏮</button>
+  <span class="note" id="music-note">♪</span>
+  <span id="music-label">Playing music</span>
+  <button id="music-next" onclick="nextTrack(event)" title="Next">⏭</button>
+  <span onclick="toggleMusic()" style="padding:0 4px;cursor:pointer;" title="Play/Pause" id="music-playpause">⏸</span>
+</div>
+
+<audio id="bgm"></audio>
+
+<!-- LOCK SCREEN -->
+<div id="lock">
+  <div class="lock-inner">
+    <div class="lock-glow"></div>
+    <div class="lock-card">
+      <span class="lheart">🤍</span>
+      <h1 class="ltitle" id="lock-title-txt">My Love Sadu 🤍</h1>
+      <p class="lsub">only for you</p>
+      <input type="password" class="pw-inp" id="pw-inp"
+             placeholder="enter the secret..."
+             onkeydown="if(event.key==='Enter')unlock()">
+      <button class="unlock-btn" onclick="unlock()">Open Our Memories</button>
+      <p class="lerr" id="lerr">That's not right, love 🤍</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN DIARY -->
+<div id="main">
+  <div class="site-header">
+    <p class="header-label" id="v-label">Memories of Sadu 🤍</p>
+    <h1 class="header-title" id="v-title">My Sadu</h1>
+    <p class="header-names" id="v-names">forever in my heart</p>
+  </div>
+  <div id="blocks-container"></div>
+</div>
+
+<!-- THEME BAR -->
+<div id="theme-bar">
+  <button id="theme-toggle-btn" onclick="toggleThemeMenu()">🎨 <span>Theme</span></button>
+  <div id="theme-options">
+    <button class="theme-btn active" onclick="setTheme('rose')" data-theme="rose">
+      <span class="theme-dot" style="background:linear-gradient(135deg,#e8a0a8,#d4af7a)"></span> Rose Pink
+    </button>
+    <button class="theme-btn" onclick="setTheme('ocean')" data-theme="ocean">
+      <span class="theme-dot" style="background:linear-gradient(135deg,#7ec8e3,#0077b6)"></span> Ocean Blue
+    </button>
+    <button class="theme-btn" onclick="setTheme('emerald')" data-theme="emerald">
+      <span class="theme-dot" style="background:linear-gradient(135deg,#95d5b2,#40916c)"></span> Emerald
+    </button>
+    <button class="theme-btn" onclick="setTheme('sunset')" data-theme="sunset">
+      <span class="theme-dot" style="background:linear-gradient(135deg,#ffb347,#e05d1a)"></span> Sunset
+    </button>
+    <button class="theme-btn" onclick="setTheme('lavender')" data-theme="lavender">
+      <span class="theme-dot" style="background:linear-gradient(135deg,#c9b1ff,#7b2d8b)"></span> Lavender
+    </button>
+    <button class="theme-btn" onclick="setTheme('golden')" data-theme="golden">
+      <span class="theme-dot" style="background:linear-gradient(135deg,#f4d03f,#e67e22)"></span> Golden
+    </button>
+  </div>
+</div>
+
+<!-- ADD BLOCK FAB -->
+<div id="add-bar">
+  <div class="add-sub-btns" id="add-subs">
+    <button class="add-sub-btn" onclick="openTextModal()"><span class="ico">📝</span> Add Text Block</button>
+    <button class="add-sub-btn" onclick="openPhotoModal()"><span class="ico">🖼️</span> Add Single Photo</button>
+    <button class="add-sub-btn" onclick="openGalleryModal()"><span class="ico">📸</span> Add Photo Gallery</button>
+    <button class="add-sub-btn" onclick="openMusicModal()"><span class="ico">🎵</span> Manage Music</button>
+  </div>
+  <button class="add-fab add-fab-main" onclick="toggleAddMenu()" id="fab-main" title="add">✦</button>
+</div>
+
+<!-- MODAL: Text Block -->
+<div class="modal-bg" id="text-modal">
+  <div class="modal-card">
+    <div class="modal-title">Write a Memory ✍️</div>
+    <input type="hidden" id="tm-id">
+    <div class="mfield"><label class="mlbl">When</label>
+      <input class="minp" id="tm-date" placeholder="e.g. June 8, 2026"></div>
+    <div class="mfield"><label class="mlbl">Memory</label>
+      <textarea class="mtxa" id="tm-text" style="min-height:150px" placeholder="write something about Sadu..."></textarea></div>
+    <div class="mfield"><label class="mlbl">Text Size</label>
+      <div class="font-size-row">
+        <button class="fs-btn" data-size="16" onclick="selectFontSize(this)">Small</button>
+        <button class="fs-btn active" data-size="22" onclick="selectFontSize(this)">Medium</button>
+        <button class="fs-btn" data-size="28" onclick="selectFontSize(this)">Large</button>
+        <button class="fs-btn" data-size="34" onclick="selectFontSize(this)">X-Large</button>
+        <button class="fs-btn" data-size="42" onclick="selectFontSize(this)">XX-Large</button>
+      </div>
+    </div>
+    <div class="mfield"><label class="mlbl">Sign off</label>
+      <input class="minp" id="tm-sig" placeholder="🤍"></div>
+    <div class="mbrow">
+      <button class="mbtn mbtn-p" onclick="saveTextBlock()">Save Memory ✨</button>
+      <button class="mbtn mbtn-g" onclick="closeModal('text-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Single Photo -->
+<div class="modal-bg" id="photo-modal">
+  <div class="modal-card">
+    <div class="modal-title">Add a Photo 🖼️</div>
+    <input type="hidden" id="pm-id">
+    <div class="mfield"><label class="mlbl">Photo URL</label>
+      <input class="minp" id="pm-url" placeholder="https://i.imgur.com/example.jpg"></div>
+    <div class="mfield"><label class="mlbl">Caption</label>
+      <input class="minp" id="pm-cap" placeholder="a memory with Sadu..."></div>
+    <div class="mbrow">
+      <button class="mbtn mbtn-p" onclick="savePhotoBlock()">Save Photo</button>
+      <button class="mbtn mbtn-g" onclick="closeModal('photo-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Gallery (Polaroid) -->
+<div class="modal-bg" id="gallery-modal">
+  <div class="modal-card">
+    <div class="modal-title">Add Gallery 📸</div>
+    <input type="hidden" id="gm-id">
+    <div class="mfield">
+      <label class="mlbl">Album name</label>
+      <input class="minp" id="gm-title" placeholder="Sadu's memories...">
+    </div>
+    <label class="mlbl" style="margin-bottom:8px;display:block;">Photo URLs (Polaroid style)</label>
+    <div id="gal-url-list"></div>
+    <div id="gal-cap-list" style="margin-top:4px;"></div>
+    <button class="mbtn mbtn-g" onclick="addGalUrlRow()" style="margin-top:4px;">＋ Add Photo</button>
+    <div class="mbrow" style="margin-top:16px;">
+      <button class="mbtn mbtn-p" onclick="saveGalleryBlock()">Save Gallery</button>
+      <button class="mbtn mbtn-g" onclick="closeModal('gallery-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Music Playlist -->
+<div class="modal-bg" id="music-modal">
+  <div class="modal-card">
+    <div class="modal-title">🎵 Music Playlist</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:16px;letter-spacing:.5px;">
+      Add song URLs one by one. Songs will play in order automatically.
+    </p>
+    <div class="mfield">
+      <label class="mlbl">Song URL (.mp3)</label>
+      <input class="minp" id="new-song-url" placeholder="https://... .mp3">
+    </div>
+    <div class="mfield">
+      <label class="mlbl">Song Name (optional)</label>
+      <input class="minp" id="new-song-name" placeholder="Song title...">
+    </div>
+    <button class="mbtn mbtn-g" onclick="addSongToPlaylist()" style="margin-bottom:16px;">＋ Add Song</button>
+    <label class="mlbl" style="margin-bottom:8px;display:block;">Playlist</label>
+    <div class="music-file-list" id="music-file-list"></div>
+    <div class="mbrow" style="margin-top:16px;">
+      <button class="mbtn mbtn-p" onclick="saveMusicPlaylist()">Save & Close</button>
+      <button class="mbtn mbtn-g" onclick="closeModal('music-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Password Prompt -->
+<div class="modal-bg" id="pw-prompt">
+  <div class="modal-card">
+    <div class="modal-title">Confirm 🔐</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Enter edit password to continue</p>
+    <input type="password" class="minp" id="pw-check-inp" placeholder="Edit password..."
+           style="text-align:center;letter-spacing:3px;"
+           onkeydown="if(event.key==='Enter')confirmPw()">
+    <div class="mbrow" style="justify-content:center;margin-top:14px;">
+      <button class="mbtn mbtn-p" onclick="confirmPw()">Confirm</button>
+      <button class="mbtn mbtn-g" onclick="cancelPwPrompt()">Cancel</button>
+    </div>
+    <p class="lerr" id="pw-check-err" style="height:18px;text-align:center;">Wrong password!</p>
+  </div>
+</div>
+
+<script>
+/* ══ CONFIG ══ */
+const CONFIG = {
+  diaryPassword: 'itsmesadu',
+  editPassword: 'lizons',
+  title: 'My Sadu',
+  names: 'forever in my heart',
+  label: 'Memories of Sadu 🤍',
+};
+
+/* ══ STORAGE ══ */
+const KEY = 'evd_blocks_v1';
+const MUSIC_KEY = 'evd_music_v1';
+const THEME_KEY = 'evd_theme_v1';
+
+function defaultBlocks() {
+  return [{
+    id: 1, type: 'text',
+    date: '',
+    text: 'SADU — তোমাকে নিয়ে যত স্মৃতি আছে, সব এখানে রেখে দিলাম। তুমি না থাকলেও তোমার কথা মনে থাকবে সারাজীবন।',
+    sig: '🤍', fontSize: 22
+  }];
+}
+
+let BLOCKS = (() => {
+  try { const r=localStorage.getItem(KEY); return r?JSON.parse(r):defaultBlocks(); }
+  catch(e){ return defaultBlocks(); }
+})();
+
+function saveBlocks(){ localStorage.setItem(KEY, JSON.stringify(BLOCKS)); }
+function nextId(){ return Date.now() + Math.floor(Math.random()*999); }
+
+/* ══ MUSIC PLAYLIST ══ */
+let PLAYLIST = (() => {
+  try { const r=localStorage.getItem(MUSIC_KEY); return r?JSON.parse(r):[];}
+  catch(e){ return []; }
+})();
+
+function savePlaylist(){ localStorage.setItem(MUSIC_KEY, JSON.stringify(PLAYLIST)); }
+
+let currentTrack = 0;
+let musicStarted = false;
+const bgm = document.getElementById('bgm');
+
+bgm.addEventListener('ended', () => {
+  nextTrack();
+});
+
+function playTrack(idx) {
+  if (!PLAYLIST.length) return;
+  currentTrack = ((idx % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
+  bgm.src = PLAYLIST[currentTrack].url;
+  bgm.volume = 0.45;
+  const p = bgm.play();
+  if (p !== undefined) {
+    p.then(() => {
+      musicStarted = true;
+      document.getElementById('music-bar').style.display = 'flex';
+      const label = PLAYLIST[currentTrack].name || `Track ${currentTrack+1}`;
+      document.getElementById('music-label').textContent = label;
+      document.getElementById('music-note').classList.remove('paused');
+      document.getElementById('music-playpause').textContent = '⏸';
+      updateMusicFileList();
+    }).catch(() => {
+      document.getElementById('music-bar').style.display = 'flex';
+      document.getElementById('music-label').textContent = 'Tap ▶ to play';
+      document.getElementById('music-note').classList.add('paused');
+      document.getElementById('music-playpause').textContent = '▶';
+    });
+  }
+}
+
+function initMusic() {
+  if (musicStarted) return;
+  if (PLAYLIST.length) {
+    playTrack(currentTrack);
+  } else {
+    // fallback to config src if playlist empty
+    bgm.src = 'music.mp3';
+    bgm.volume = 0.45;
+    bgm.play().then(() => {
+      musicStarted = true;
+      document.getElementById('music-bar').style.display = 'flex';
+      document.getElementById('music-label').textContent = 'Now playing ♪';
+    }).catch(() => {
+      document.getElementById('music-bar').style.display = 'flex';
+      document.getElementById('music-label').textContent = 'Tap ▶ to play';
+      document.getElementById('music-note').classList.add('paused');
+      document.getElementById('music-playpause').textContent = '▶';
+    });
+  }
+}
+
+function toggleMusic() {
+  if (bgm.paused) {
+    if (!bgm.src || bgm.src === window.location.href) {
+      if (PLAYLIST.length) bgm.src = PLAYLIST[currentTrack].url;
+      else bgm.src = 'music.mp3';
+    }
+    bgm.play().then(() => {
+      const label = PLAYLIST.length ? (PLAYLIST[currentTrack].name || `Track ${currentTrack+1}`) : 'Now playing ♪';
+      document.getElementById('music-label').textContent = label;
+      document.getElementById('music-note').classList.remove('paused');
+      document.getElementById('music-playpause').textContent = '⏸';
+      musicStarted = true;
+    });
+  } else {
+    bgm.pause();
+    document.getElementById('music-label').textContent = 'Paused';
+    document.getElementById('music-note').classList.add('paused');
+    document.getElementById('music-playpause').textContent = '▶';
+  }
+}
+
+function prevTrack(e) {
+  if(e) e.stopPropagation();
+  if(!PLAYLIST.length) return;
+  playTrack(currentTrack - 1);
+}
+function nextTrack(e) {
+  if(e && e.stopPropagation) e.stopPropagation();
+  if(!PLAYLIST.length) return;
+  playTrack(currentTrack + 1);
+}
+
+/* ══ MUSIC MODAL ══ */
+let tempPlaylist = [];
+
+function openMusicModal() {
+  closeAddMenu();
+  tempPlaylist = JSON.parse(JSON.stringify(PLAYLIST));
+  document.getElementById('new-song-url').value = '';
+  document.getElementById('new-song-name').value = '';
+  updateMusicFileList();
+  openModal('music-modal');
+}
+
+function addSongToPlaylist() {
+  const url = document.getElementById('new-song-url').value.trim();
+  const name = document.getElementById('new-song-name').value.trim();
+  if (!url) { toast('❌ URL required!'); return; }
+  tempPlaylist.push({ url, name: name || url.split('/').pop() });
+  document.getElementById('new-song-url').value = '';
+  document.getElementById('new-song-name').value = '';
+  updateMusicFileList();
+  toast('✅ Song added!');
+}
+
+function removeSong(idx) {
+  tempPlaylist.splice(idx, 1);
+  updateMusicFileList();
+}
+
+function updateMusicFileList() {
+  const list = document.getElementById('music-file-list');
+  if (!list) return;
+  const pl = tempPlaylist.length ? tempPlaylist : PLAYLIST;
+  if (!pl.length) {
+    list.innerHTML = '<p style="font-size:12px;color:var(--muted);text-align:center;padding:10px;">No songs yet</p>';
+    return;
+  }
+  list.innerHTML = pl.map((s,i) => `
+    <div class="music-file-item ${i===currentTrack?'playing':''}">
+      <span>${i===currentTrack?'▶ ':''}${s.name || s.url.split('/').pop()}</span>
+      <button class="music-rm-btn" onclick="removeSong(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function saveMusicPlaylist() {
+  requirePw(() => {
+    PLAYLIST = tempPlaylist;
+    savePlaylist();
+    closeModal('music-modal');
+    toast('🎵 Playlist saved!');
+    if (PLAYLIST.length && (bgm.paused || !musicStarted)) {
+      playTrack(0);
+    }
+  });
+}
+
+/* ══ THEME ══ */
+let themeMenuOpen = false;
+const savedTheme = localStorage.getItem(THEME_KEY) || 'rose';
+
+function applyTheme(t) {
+  document.body.className = 'theme-' + t;
+  document.querySelectorAll('.theme-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.theme === t);
+  });
+  localStorage.setItem(THEME_KEY, t);
+}
+
+function setTheme(t) {
+  applyTheme(t);
+  toggleThemeMenu(true);
+  toast('🎨 Theme changed!');
+}
+
+function toggleThemeMenu(forceClose) {
+  themeMenuOpen = forceClose ? false : !themeMenuOpen;
+  document.getElementById('theme-options').classList.toggle('open', themeMenuOpen);
+}
+
+/* ══ STARS ══ */
+(function(){
+  const c=document.getElementById('stars-canvas'),ctx=c.getContext('2d');
+  let st=[];
+  function rs(){c.width=innerWidth;c.height=innerHeight;}
+  function init(){st=[];for(let i=0;i<200;i++)st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.3,sp:Math.random()*.005+.002,ph:Math.random()*Math.PI*2});}
+  function draw(t){ctx.clearRect(0,0,c.width,c.height);st.forEach(s=>{const a=(Math.sin(t*s.sp+s.ph)+1)/2*.7+.15;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,220,230,${a})`;ctx.fill();});requestAnimationFrame(ts=>draw(ts/1000));}
+  rs();init();draw(0);
+  window.addEventListener('resize',()=>{rs();init();});
+})();
+
+/* ══ HEARTS ══ */
+(function(){
+  const em=['❤️','🩷','💕','💗','💖','💝','🌸','✨','💞','💓'];
+  function sp(){
+    const h=document.createElement('span');h.className='hf';
+    const sz=Math.random()*16+10,dr=(Math.random()-.5)*80,du=Math.random()*5+5;
+    h.textContent=em[Math.floor(Math.random()*em.length)];
+    h.style.cssText=`left:${Math.random()*100}vw;bottom:-30px;font-size:${sz}px;--d:${dr}px;animation-duration:${du}s;animation-delay:${Math.random()*2}s;filter:drop-shadow(0 0 4px rgba(232,160,168,.5));`;
+    document.body.appendChild(h);setTimeout(()=>h.remove(),(du+2)*1000);
+  }
+  setInterval(sp,600);
+})();
+
+/* ══ TOAST ══ */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ══ LOCK ══ */
+function unlock() {
+  const v = document.getElementById('pw-inp').value;
+  const e = document.getElementById('lerr');
+  if (v === CONFIG.diaryPassword) {
+    const ls = document.getElementById('lock');
+    ls.classList.add('out');
+    initMusic();
+    applyTheme(localStorage.getItem(THEME_KEY) || 'rose');
+    setTimeout(() => {
+      ls.style.display = 'none';
+      render();
+      const mc = document.getElementById('main');
+      mc.style.display = 'block';
+      document.getElementById('add-bar').style.display = 'flex';
+      document.getElementById('theme-bar').style.display = 'flex';
+      requestAnimationFrame(() => mc.classList.add('visible'));
+    }, 1200);
+  } else {
+    e.classList.add('show');
+    document.getElementById('pw-inp').style.borderColor = '#ff6b7a';
+    setTimeout(() => { e.classList.remove('show'); document.getElementById('pw-inp').style.borderColor = ''; }, 3000);
+  }
+}
+
+/* ══ ESCAPE HTML ══ */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ══ RENDER ══ */
+function render() {
+  document.getElementById('v-title').textContent = CONFIG.title;
+  document.getElementById('v-names').innerHTML = esc(CONFIG.names);
+  document.getElementById('v-label').textContent = CONFIG.label;
+  document.title = CONFIG.title;
+
+  const container = document.getElementById('blocks-container');
+  container.innerHTML = '';
+
+  if (BLOCKS.length === 0) {
+    container.innerHTML = '<p style="text-align:center;color:rgba(232,160,168,.3);padding:60px;font-size:13px;letter-spacing:3px;text-transform:uppercase;">No memories yet — tap ＋ to add one ✨</p>';
+    return;
+  }
+
+  BLOCKS.forEach((blk, idx) => {
+    const el = buildBlock(blk);
+    container.appendChild(el);
+    if (idx < BLOCKS.length - 1) {
+      const div = document.createElement('div');
+      div.className = 'divider';
+      div.innerHTML = '<div class="div-line"></div><span class="div-icon">❦</span><div class="div-line"></div>';
+      container.appendChild(div);
+    }
+  });
+}
+
+function buildBlock(blk) {
+  const wrap = document.createElement('div');
+  wrap.className = 'blk';
+  wrap.dataset.id = blk.id;
+
+  let inner = '';
+
+  if (blk.type === 'text') {
+    const fs = blk.fontSize || 22;
+    inner = `
+      <div class="blk-text">
+        <div class="blk-text-inner">
+          ${blk.date ? `<p class="blk-date">${esc(blk.date)}</p>` : ''}
+          <div class="blk-body" style="font-size:${fs}px">${esc(blk.text).replace(/\n/g,'<br>')}</div>
+          ${blk.sig ? `<div class="blk-sig">${esc(blk.sig)}</div>` : ''}
+        </div>
+      </div>`;
+  } else if (blk.type === 'photo') {
+    inner = `
+      <div class="blk-photo">
+        <img src="${esc(blk.url)}" alt="Memory" loading="lazy"
+             onerror="this.onerror=null;this.src='https://via.placeholder.com/800x500/e8a0a8/fff?text=❤'"
+             onclick="openLb(this.src)">
+        ${blk.caption ? `<p class="blk-photo-caption">${esc(blk.caption)}</p>` : ''}
+      </div>`;
+  } else if (blk.type === 'gallery') {
+    const imgs = blk.urls.map((u,i) => {
+      const cap = (blk.captions && blk.captions[i]) ? blk.captions[i] : '';
+      return `<div class="polaroid" onclick="openLb('${esc(u)}')">
+        <img src="${esc(u)}" alt="Memory" loading="lazy"
+             onerror="this.onerror=null;this.src='https://via.placeholder.com/200x200/e8a0a8/fff?text=❤'">
+        <div class="polaroid-caption">${esc(cap)}</div>
+      </div>`;
+    }).join('');
+    inner = `
+      ${blk.title ? `<p class="blk-gallery-title">${esc(blk.title)}</p>` : ''}
+      <div class="polaroid-grid">${imgs}</div>`;
+  }
+
+  const controls = `
+    <div class="blk-controls">
+      <button class="blk-ctrl-btn blk-edit-btn" onclick="editBlock(${blk.id})" title="Edit">✏️</button>
+      <button class="blk-ctrl-btn blk-del-btn" onclick="deleteBlock(${blk.id})" title="Delete">🗑</button>
+    </div>`;
+
+  wrap.innerHTML = inner + controls;
+  return wrap;
+}
+
+/* ══ LIGHTBOX ══ */
+function openLb(url){
+  document.getElementById('lb-img').src=url;
+  document.getElementById('lb').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('active');
+  document.body.style.overflow='';
+}
+document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
+/* ══ ADD MENU ══ */
+let addMenuOpen=false;
+function toggleAddMenu(){
+  addMenuOpen=!addMenuOpen;
+  document.getElementById('add-subs').classList.toggle('open',addMenuOpen);
+  document.getElementById('fab-main').textContent=addMenuOpen?'✕':'✦';
+}
+function closeAddMenu(){
+  addMenuOpen=false;
+  document.getElementById('add-subs').classList.remove('open');
+  document.getElementById('fab-main').textContent='✦';
+}
+
+/* ══ MODAL HELPERS ══ */
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+function openModal(id){document.getElementById(id).classList.add('active');}
+
+/* ══ PASSWORD GATE ══ */
+let _pendingAction=null;
+function requirePw(action){
+  _pendingAction=action;
+  document.getElementById('pw-check-inp').value='';
+  document.getElementById('pw-check-err').classList.remove('show');
+  openModal('pw-prompt');
+  setTimeout(()=>document.getElementById('pw-check-inp').focus(),100);
+}
+function confirmPw(){
+  const v=document.getElementById('pw-check-inp').value;
+  if(v===CONFIG.editPassword){
+    closeModal('pw-prompt');
+    if(_pendingAction){_pendingAction();_pendingAction=null;}
+  } else {
+    document.getElementById('pw-check-err').classList.add('show');
+    setTimeout(()=>document.getElementById('pw-check-err').classList.remove('show'),2500);
+  }
+}
+function cancelPwPrompt(){closeModal('pw-prompt');_pendingAction=null;}
+
+/* ══ FONT SIZE SELECTOR ══ */
+let selectedFontSize = 22;
+function selectFontSize(btn) {
+  document.querySelectorAll('.fs-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedFontSize = parseInt(btn.dataset.size);
+}
+
+/* ══ TEXT BLOCK ══ */
+function openTextModal(blk){
+  closeAddMenu();
+  document.getElementById('tm-id').value = blk ? blk.id : '';
+  document.getElementById('tm-date').value = blk ? blk.date : '';
+  document.getElementById('tm-text').value = blk ? blk.text : '';
+  document.getElementById('tm-sig').value  = blk ? blk.sig  : '';
+  selectedFontSize = (blk && blk.fontSize) ? blk.fontSize : 22;
+  // Update font size buttons
+  document.querySelectorAll('.fs-btn').forEach(b=>{
+    b.classList.toggle('active', parseInt(b.dataset.size) === selectedFontSize);
+  });
+  openModal('text-modal');
+}
+function saveTextBlock(){
+  const date = document.getElementById('tm-date').value.trim();
+  const text = document.getElementById('tm-text').value.trim();
+  const sig  = document.getElementById('tm-sig').value.trim();
+  if(!text){toast('❌ Text cannot be empty!');return;}
+  requirePw(()=>{
+    const id=document.getElementById('tm-id').value;
+    if(id){
+      const i=BLOCKS.findIndex(b=>b.id==id);
+      if(i>-1) BLOCKS[i]={id:Number(id),type:'text',date,text,sig,fontSize:selectedFontSize};
+    } else {
+      BLOCKS.push({id:nextId(),type:'text',date,text,sig,fontSize:selectedFontSize});
+    }
+    saveBlocks();render();closeModal('text-modal');toast('✅ Memory saved!');
+  });
+}
+
+/* ══ PHOTO BLOCK ══ */
+function openPhotoModal(blk){
+  closeAddMenu();
+  document.getElementById('pm-id').value  = blk ? blk.id : '';
+  document.getElementById('pm-url').value = blk ? blk.url : '';
+  document.getElementById('pm-cap').value = blk ? blk.caption : '';
+  openModal('photo-modal');
+}
+function savePhotoBlock(){
+  const url=document.getElementById('pm-url').value.trim();
+  const cap=document.getElementById('pm-cap').value.trim();
+  if(!url){toast('❌ Photo URL required!');return;}
+  requirePw(()=>{
+    const id=document.getElementById('pm-id').value;
+    if(id){
+      const i=BLOCKS.findIndex(b=>b.id==id);
+      if(i>-1) BLOCKS[i]={id:Number(id),type:'photo',url,caption:cap};
+    } else {
+      BLOCKS.push({id:nextId(),type:'photo',url,caption:cap});
+    }
+    saveBlocks();render();closeModal('photo-modal');toast('✅ Photo saved!');
+  });
+}
+
+/* ══ GALLERY BLOCK (Polaroid) ══ */
+function openGalleryModal(blk){
+  closeAddMenu();
+  document.getElementById('gm-id').value=blk?blk.id:'';
+  document.getElementById('gm-title').value=blk?blk.title:'';
+  const list=document.getElementById('gal-url-list');
+  list.innerHTML='';
+  const urls=blk?blk.urls:['',''];
+  const caps=blk?blk.captions||[]:[];
+  urls.forEach((u,i)=>addGalUrlRow(u,caps[i]||''));
+  openModal('gallery-modal');
+}
+function addGalUrlRow(val,cap){
+  const list=document.getElementById('gal-url-list');
+  const row=document.createElement('div');
+  row.className='gal-url-row';
+  row.style.flexDirection='column';
+  row.style.gap='5px';
+  row.innerHTML=`
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input class="minp gal-url" placeholder="https://i.imgur.com/... (photo URL)" value="${esc(val||'')}">
+      <button class="rm-btn" onclick="this.closest('.gal-url-row').remove()">×</button>
+    </div>
+    <input class="minp gal-cap" placeholder="Caption (optional, e.g. Khubsurat Mohi)" value="${esc(cap||'')}" style="font-size:12px;">
+  `;
+  list.appendChild(row);
+}
+function saveGalleryBlock(){
+  const title=document.getElementById('gm-title').value.trim();
+  const rows=document.querySelectorAll('#gal-url-list .gal-url-row');
+  const urls=[],captions=[];
+  rows.forEach(r=>{
+    const u=r.querySelector('.gal-url').value.trim();
+    const c=r.querySelector('.gal-cap').value.trim();
+    if(u){urls.push(u);captions.push(c);}
+  });
+  if(!urls.length){toast('❌ Add at least one photo URL!');return;}
+  requirePw(()=>{
+    const id=document.getElementById('gm-id').value;
+    if(id){
+      const i=BLOCKS.findIndex(b=>b.id==id);
+      if(i>-1) BLOCKS[i]={id:Number(id),type:'gallery',title,urls,captions};
+    } else {
+      BLOCKS.push({id:nextId(),type:'gallery',title,urls,captions});
+    }
+    saveBlocks();render();closeModal('gallery-modal');toast('✅ Gallery saved!');
+  });
+}
+
+/* ══ EDIT / DELETE ══ */
+function editBlock(id){
+  const blk=BLOCKS.find(b=>b.id==id);if(!blk)return;
+  if(blk.type==='text')    openTextModal(blk);
+  if(blk.type==='photo')   openPhotoModal(blk);
+  if(blk.type==='gallery') openGalleryModal(blk);
+}
+function deleteBlock(id){
+  requirePw(()=>{
+    if(!confirm('Delete this block? 💔'))return;
+    BLOCKS=BLOCKS.filter(b=>b.id!=id);
+    saveBlocks();render();toast('🗑️ Deleted');
+  });
+}
+</script>
+</body>
+</html>
